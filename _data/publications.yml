@@ -138,6 +138,8 @@
   links:
     - label: "arXiv"
       url: "https://arxiv.org/abs/2609.34515"
+    - label: "slides"
+      url: "/files/WINE26_slides.pdf"
 
 # Conference version of the SICOMP paper above, listed in its own right.
 - type: conference
