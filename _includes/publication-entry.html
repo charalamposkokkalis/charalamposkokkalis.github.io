@@ -13,7 +13,7 @@ version is ALSO listed as its own entry in the year list — list it separately
 by adding a normal record with type: conference.
 {%- endcomment -%}
 {%- assign pub = include.pub -%}
-<li class="pub-item pub-item--{{ pub.type }}"{% if pub.id %} id="{{ pub.id }}"{% endif %}>
+<li class="pub-item pub-item--{{ pub.type }}" data-pub-type="{{ pub.type | xml_escape }}"{% if pub.id %} id="{{ pub.id }}"{% endif %}>
   <div class="pub-item__body" itemscope itemtype="https://schema.org/ScholarlyArticle">
     <div class="publication__header">
       {%- if pub.url -%}
@@ -28,7 +28,10 @@ by adding a normal record with type: conference.
       {% include publication-links.html pub=pub %}
     </div>
 
-    <div class="pub-authors">By {% include publication-authors.html authors=pub.authors %}</div>
+    <div class="pub-authors">
+      By {% include publication-authors.html authors=pub.authors %}
+      <time class="pub-item__year" datetime="{{ pub.date }}">{{ pub.date | slice: 0, 4 }}</time>
+    </div>
 
     {%- if pub.venue -%}
       {%- comment -%}

@@ -1,8 +1,56 @@
-/* Publications page: expand/collapse inline BibTeX and copy it.
-   Progressive enhancement — with JS off the pills still work, the bibtex
-   panel simply stays hidden. */
+/* Switch publication views and handle inline BibTeX panels. */
 (function () {
   "use strict";
+
+  const view = document.getElementById("pub-view");
+  if (view) {
+    const list = document.getElementById("pub-list");
+    const chronologicalSections = Array.from(list.children);
+    const entries = Array.from(list.querySelectorAll(".pub-item"), (item) => ({
+      item,
+      chronologicalList: item.parentElement,
+      date: item.querySelector(".pub-item__year").dateTime
+    }));
+    const groups = new Map([
+      ["journal", { title: "Journals", items: [] }],
+      ["conference", { title: "Conferences", items: [] }],
+      ["working", { title: "Working Papers", items: [] }],
+      ["other", { title: "Others", items: [] }]
+    ]);
+
+    const newestFirst = entries.slice().sort((a, b) => b.date.localeCompare(a.date));
+    for (const { item } of newestFirst) {
+      const group = groups.get(item.dataset.pubType) || groups.get("other");
+      group.items.push(item);
+    }
+
+    view.addEventListener("change", function () {
+      const byType = view.value === "type";
+      if (byType) {
+        const sections = document.createDocumentFragment();
+        for (const { title, items } of groups.values()) {
+          if (!items.length) continue;
+          const heading = document.createElement("h2");
+          heading.className = "pub-heading";
+          heading.textContent = title;
+          const groupList = document.createElement("ul");
+          groupList.className = "pub";
+          groupList.append(...items);
+          sections.append(heading, groupList);
+        }
+        list.replaceChildren(sections);
+      } else {
+        for (const { item, chronologicalList } of entries) {
+          chronologicalList.appendChild(item);
+        }
+        list.replaceChildren(...chronologicalSections);
+      }
+      list.classList.toggle("pub-list--by-type", byType);
+    });
+
+    view.value = "chronological";
+    view.parentElement.hidden = false;
+  }
 
   document.addEventListener("click", function (event) {
     var toggle = event.target.closest("[data-bibtex-toggle]");

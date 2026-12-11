@@ -31,16 +31,26 @@ author_profile: true
   Authors are listed alphabetically, as is standard in theoretical computer science.
 </p>
 
-<div class="pub-legend">
-  <span class="pub-legend__item"><span class="pub-tag pub-tag--journal">J</span> journal</span>
-  <span class="pub-legend__item"><span class="pub-tag pub-tag--conference">C</span> conference</span>
-  <span class="pub-legend__item"><span class="pub-tag pub-tag--working">W</span> working paper</span>
-  {%- if theses.size > 0 %}
-  <span class="pub-legend__item"><span class="pub-tag pub-tag--thesis">T</span> thesis</span>
-  {%- endif %}
+<div class="pub-toolbar">
+  <div class="pub-legend">
+    <span class="pub-legend__item"><span class="pub-tag pub-tag--journal">J</span> journal</span>
+    <span class="pub-legend__item"><span class="pub-tag pub-tag--conference">C</span> conference</span>
+    <span class="pub-legend__item"><span class="pub-tag pub-tag--working">W</span> working paper</span>
+    {%- if theses.size > 0 %}
+    <span class="pub-legend__item"><span class="pub-tag pub-tag--thesis">T</span> thesis</span>
+    {%- endif %}
+  </div>
+
+  <div class="pub-view" hidden>
+    <label for="pub-view">View by</label>
+    <select id="pub-view" aria-controls="pub-list" autocomplete="off">
+      <option value="chronological">Chronological</option>
+      <option value="type">Type</option>
+    </select>
+  </div>
 </div>
 
-<div class="pub-list" style="counter-reset: confs {{ n_conf }} journals {{ n_journal }} workings {{ n_working }} theses {{ n_thesis }};">
+<div class="pub-list" id="pub-list" style="counter-reset: confs {{ n_conf }} journals {{ n_journal }} workings {{ n_working }} theses {{ n_thesis }};">
 
   {%- assign current_year = "" -%}
   {%- for pub in papers -%}
@@ -49,7 +59,7 @@ author_profile: true
       {%- unless forloop.first %}
   </ul>
       {%- endunless %}
-  <h2 class="pub-year" id="year-{{ year }}">{{ year }}</h2>
+  <h2 class="pub-heading" id="year-{{ year }}">{{ year }}</h2>
   <ul class="pub">
       {%- assign current_year = year -%}
     {%- endif %}
@@ -60,7 +70,7 @@ author_profile: true
   {%- endfor %}
 
   {%- if theses.size > 0 %}
-  <h2 class="pub-year" id="theses">Theses</h2>
+  <h2 class="pub-heading" id="theses">Theses</h2>
   <ul class="pub">
     {%- for pub in theses %}
     {% include publication-entry.html pub=pub index=pub.date %}
